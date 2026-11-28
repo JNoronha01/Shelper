@@ -115,7 +115,11 @@ export function Metricas({
           titulo="Cycle Time médio"
           valor={resumo.cycleTimeMedioHoras === null ? "—" : horas(resumo.cycleTimeMedioHoras)}
           faixa={faixas.cycleTime}
-          nota="Do início do trabalho até concluir."
+          nota={
+            resumo.cycleTimeMedianaHoras === null
+              ? "Do início do trabalho até concluir."
+              : `Mediana ${horas(resumo.cycleTimeMedianaHoras)}: o cartão típico. Do início do trabalho até concluir.`
+          }
         />
         <Cartao
           titulo="Throughput"

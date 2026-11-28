@@ -140,6 +140,7 @@ export function metricasDoProjeto(d: DadosApi, sprintRef: string | null | undefi
     periodo: sprint ? `Sprint ${sprint.numero} (${sprint.inicio} a ${sprint.fim})` : "Projeto todo",
     lead_time_medio_dias: arred(painel.resumo.leadTimeMedioDias),
     cycle_time_medio_horas: arred(painel.resumo.cycleTimeMedioHoras),
+    cycle_time_mediana_horas: arred(painel.resumo.cycleTimeMedianaHoras),
     throughput: painel.resumo.throughput,
     velocity: painel.resumo.velocity,
     faixas: painel.faixas,

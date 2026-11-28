@@ -102,6 +102,7 @@ export function FolhaRelatorio({
                 "da criação até concluir",
               ],
               ["Cycle Time médio", horas(painel.resumo.cycleTimeMedioHoras), "do início até concluir"],
+              ["Cycle Time mediano", horas(painel.resumo.cycleTimeMedianaHoras), "o cartão típico"],
               [
                 "Gargalo",
                 painel.gargalo ? painel.gargalo.coluna : "—",

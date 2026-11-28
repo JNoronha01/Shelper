@@ -3,6 +3,7 @@ import type { Coluna } from "@/lib/colunas";
 import {
   classificar,
   diaLocal,
+  mediana,
   metricasPorCartao,
   resumoDoPeriodo,
   tempoPorColuna,
@@ -79,6 +80,21 @@ describe("resumoDoPeriodo", () => {
   });
   it("ignora o que foi concluído fora do período", () => {
     expect(resumoDoPeriodo(metricasPorCartao(cartoes, eventos), "2026-11-17", "2026-11-17").throughput).toBe(3);
+  });
+});
+
+describe("mediana", () => {
+  it("é o valor do meio, e um valor extremo não a puxa", () => {
+    // Caso real do projeto: 11 cartões de 0,6 a 34,9 h e o H5 com 165,9 h (esquecido em Em revisão).
+    const horas = [0.6, 1, 1, 1, 1.2, 1.2, 3.2, 5.2, 5.2, 22, 34.9, 165.9];
+    // Ordenados, os dois do meio são 1,2 e 3,2: mediana 2,2 h, contra média de ~20 h.
+    expect(mediana(horas)).toBeCloseTo(2.2, 5);
+    expect(mediana(horas.slice(0, 11))).toBe(1.2);
+    expect(mediana([])).toBeNull();
+  });
+  it("aparece no resumo do período", () => {
+    const r = resumoDoPeriodo(metricasPorCartao(cartoes, eventos), "2026-11-10", "2026-11-17");
+    expect(r.cycleTimeMedianaHoras).not.toBeNull();
   });
 });
 
